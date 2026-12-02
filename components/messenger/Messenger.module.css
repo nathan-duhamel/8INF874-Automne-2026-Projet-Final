@@ -1,0 +1,115 @@
+.app {
+  height: 100dvh;
+  display: flex;
+  background: var(--surface);
+}
+
+.sidebar {
+  flex: 0 0 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--outline-variant);
+  background: var(--surface-raised);
+}
+
+.brand {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.logo {
+  color: var(--primary);
+  font-size: 28px;
+}
+.brandText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.inbox {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.pane {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+}
+
+.placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+}
+.placeholder > :last-child {
+  max-width: 380px;
+}
+.placeholderIcon {
+  font-size: 56px;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2);
+}
+
+/* settings: a dialog over everything */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(0, 0, 0, 0.5);
+}
+.dialog {
+  position: relative;
+  width: min(860px, 100%);
+  height: min(640px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-4);
+}
+.close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+/* narrow screens: the list, or the open conversation, never both */
+@media (max-width: 760px) {
+  .sidebar {
+    flex-basis: 100%;
+    border-right: none;
+  }
+  .pane {
+    display: none;
+  }
+  .app[data-open] .sidebar {
+    display: none;
+  }
+  .app[data-open] .pane {
+    display: block;
+  }
+  .backdrop {
+    padding: 0;
+  }
+  .dialog {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+}

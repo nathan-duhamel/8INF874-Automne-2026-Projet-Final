@@ -1,0 +1,181 @@
+.app {
+  position: relative; /* the image viewer, panels and drop zone cover the whole conversation */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.headerText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.typingLabel {
+  color: var(--primary);
+}
+
+.messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+
+.older {
+  align-self: center;
+  margin-bottom: var(--space-3);
+}
+
+.day {
+  align-self: center;
+  margin: var(--space-3) 0 var(--space-1);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--surface-hover);
+  color: var(--ink-muted);
+}
+
+.bubbleRow {
+  display: flex;
+  margin-top: 2px;
+}
+.bubbleRow.groupStart {
+  margin-top: var(--space-2);
+}
+.bubbleRow.mine {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: min(78%, 520px);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.theirs .bubble {
+  background: var(--surface-hover);
+  color: var(--ink);
+  border-bottom-left-radius: var(--radius-xs);
+}
+.mine .bubble {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-bottom-right-radius: var(--radius-xs);
+}
+
+.pending .bubble {
+  opacity: 0.6;
+}
+
+.meta {
+  margin-top: 3px;
+  color: var(--ink-faint);
+}
+.meta.mine {
+  text-align: right;
+}
+
+.typingBubble {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+.typingBubble span {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--ink-muted);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+.typingBubble span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typingBubble span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.composer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--outline);
+  background: var(--surface);
+}
+.inputRow:focus-within {
+  border-color: var(--primary);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-height: 32px;
+  max-height: 120px;
+  padding: 6px 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+.input::placeholder {
+  color: var(--ink-faint);
+}
+
+.sendBtn:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sendBtn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--ink));
+  color: var(--on-primary);
+}
+
+/* back to the conversation list: only when the list and the conversation don't fit side by side */
+.back {
+  display: none;
+  margin-left: calc(-1 * var(--space-2));
+}
+@media (max-width: 760px) {
+  .back {
+    display: inline-flex;
+  }
+}

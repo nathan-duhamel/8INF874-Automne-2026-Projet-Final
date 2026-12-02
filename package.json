@@ -1,0 +1,34 @@
+{
+  "name": "ctrlesc-messenger-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone demo of CtrlEsc's end-to-end encrypted messenger (X3DH + Double Ratchet).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "admin": "node scripts/admin.mjs",
+    "test": "node tests/run.mjs",
+    "test:unit": "node --no-warnings tests/unit/e2ee.test.mts && node --no-warnings tests/unit/rsa.test.mts",
+    "test:rsa": "node --no-warnings tests/unit/rsa.test.mts",
+    "bench": "node --no-warnings scripts/bench.mts",
+    "demo:rsa": "node --no-warnings scripts/demo-rsa.mts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "hash-wasm": "^4.12.0",
+    "next": "^15.0.0",
+    "qrcode-generator": "^1.4.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.5.0"
+  }
+}

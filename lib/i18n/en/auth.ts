@@ -1,0 +1,21 @@
+// Signing in, creating an account, a forced password change.
+export default {
+  signIn: "Sign in",
+  createAccount: "Create account",
+  username: "Username",
+  password: "Password",
+  confirmPassword: "Confirm password",
+  mismatch: "Passwords don't match",
+  newMismatch: "New passwords don't match",
+  rules: "3-20 characters for the username (letters, numbers, _ and -), at least 8 for the password.",
+  wait: "Please wait...",
+  language: "Language",
+  chooseNew: "Choose a new password",
+  resetBy: "An administrator reset the password for <b>{username}</b>. Enter the temporary password they gave you, then pick your own.",
+  temporary: "Temporary password",
+  newPassword: "New password (8+ characters)",
+  confirmNew: "Confirm new password",
+  saving: "Saving...",
+  saveContinue: "Save and continue",
+  signOutInstead: "Sign out instead",
+};

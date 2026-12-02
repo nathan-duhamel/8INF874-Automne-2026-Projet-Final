@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+
+# local SQLite databases
+/data

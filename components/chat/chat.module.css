@@ -1,0 +1,744 @@
+/* Shared by the direct chat and the team chat: message content, attachments,
+   the composer, the image viewer and the encryption panels. */
+
+/* ---------- message content ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.status :global(.material-symbols-rounded) {
+  font-size: 16px;
+  font-style: normal;
+}
+.decrypting {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.legacyMark {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-left: 6px;
+  color: var(--ink-faint);
+}
+.legacyMark :global(.material-symbols-rounded) {
+  font-size: 14px;
+}
+
+/* a bubble holding only pictures/videos drops its padding and colour */
+.mediaOnly {
+  padding: 3px !important;
+  background: transparent !important;
+}
+
+/* ---------- media grid ---------- */
+
+.grid {
+  display: grid;
+  gap: 3px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  width: min(320px, 100%);
+}
+.grid[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.grid:not([data-count="1"]) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  max-height: 360px;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  background: var(--surface-hover);
+  background-size: cover;
+  background-position: center;
+  cursor: zoom-in;
+}
+.grid:not([data-count="1"]) .tile {
+  aspect-ratio: 1;
+  max-height: none;
+}
+.tile img,
+.tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: reveal 220ms ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+.blur {
+  position: absolute;
+  inset: -8px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px);
+  transform: scale(1.05);
+}
+.tileOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  pointer-events: none;
+}
+.roundBtn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.roundBtn :global(.material-symbols-rounded) {
+  font-size: 28px;
+}
+.tileBadge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 11px;
+  line-height: 16px;
+}
+.videoPlayer {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  background: #000;
+  cursor: default;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 3px solid rgb(255 255 255 / 0.35);
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring {
+  --p: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: conic-gradient(#fff calc(var(--p) * 1turn), rgb(255 255 255 / 0.25) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+}
+
+/* ---------- audio / voice ---------- */
+
+.audio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(300px, 100%);
+  padding: 2px 0;
+}
+.playBtn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  cursor: pointer;
+}
+.playBtn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.playBtn :global(.material-symbols-rounded) {
+  font-size: 22px;
+}
+.audioBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.waveform {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: none;
+}
+.waveform span {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+  transition: background-color 120ms;
+}
+.waveform span[data-on] {
+  background: var(--primary);
+}
+.track {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 12px 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.trackFill {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.trackKnob {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  transform: translateY(-50%);
+}
+.audioMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 11px;
+  line-height: 14px;
+  opacity: 0.75;
+}
+.audioName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.speed {
+  flex: 0 0 auto;
+  min-width: 34px;
+  padding: 2px 6px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- files ---------- */
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(300px, 100%);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.fileIcon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.fileText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.fileSize {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.fileBtn {
+  flex: 0 0 auto;
+  color: inherit;
+}
+
+/* ---------- lightbox ---------- */
+
+.lightbox {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: rgb(8 8 12 / 0.92);
+  color: #fff;
+  animation: reveal 160ms ease-out;
+}
+.lightboxBar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+}
+.lightboxBar .fileText {
+  color: #fff;
+}
+.lightboxBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lightboxBtn:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.lightboxBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lightboxStage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4) var(--space-4);
+  overflow: hidden;
+}
+.lightboxStage[data-zoom] {
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.lightboxStage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
+  animation: zoom-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.lightboxStage[data-zoom] img {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  cursor: zoom-out;
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- composer ---------- */
+
+.tray {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.chip {
+  position: relative;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-hover);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  animation: reveal 160ms ease-out;
+}
+.chip > :global(.material-symbols-rounded) {
+  font-size: 24px;
+  color: var(--ink-muted);
+}
+.chipName {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--ink-muted);
+}
+.chipRemove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+.chipRemove :global(.material-symbols-rounded) {
+  font-size: 14px;
+  color: #fff;
+}
+.chipVideo {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  font-size: 16px !important;
+  color: #fff !important;
+  text-shadow: 0 0 4px rgb(0 0 0 / 0.6);
+}
+
+.composerBtn {
+  flex: 0 0 auto;
+  align-self: flex-end;
+}
+
+.recorder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: 4px 4px 4px var(--space-2);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--danger);
+  background: var(--surface);
+  animation: reveal 160ms ease-out;
+}
+.recDot {
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  border-radius: var(--radius-full);
+  background: var(--danger);
+  animation: pulse 1s ease-in-out infinite;
+}
+.recTime {
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.recLevel {
+  flex: 1 1 auto;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  justify-content: flex-end;
+}
+.recLevel span {
+  flex: 0 0 3px;
+  border-radius: 2px;
+  background: var(--danger);
+  opacity: 0.8;
+}
+
+.dropOverlay {
+  position: absolute;
+  inset: var(--space-2);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 2px dashed var(--primary);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface-overlay) 88%, transparent);
+  color: var(--primary);
+  pointer-events: none;
+  animation: reveal 120ms ease-out;
+}
+.dropOverlay :global(.material-symbols-rounded) {
+  font-size: 40px;
+}
+
+/* ---------- pending (sending) ---------- */
+
+.pendingInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.pendingInfo :global(.material-symbols-rounded) {
+  font-size: 15px;
+}
+.progress {
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transition: width 160ms linear;
+}
+.failedActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: 6px;
+}
+
+/* ---------- encryption panels ---------- */
+
+.gate {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  overflow: auto;
+}
+.gateCard {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.gateIcon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.gateIcon :global(.material-symbols-rounded) {
+  font-size: 30px;
+}
+.gateForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: left;
+}
+.linkBtn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--outline-variant);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  font-size: 13px;
+  line-height: 18px;
+}
+.notice > :global(.material-symbols-rounded) {
+  font-size: 18px;
+  color: var(--warning);
+}
+.notice > span:nth-child(2) {
+  flex: 1 1 auto;
+}
+
+.panelBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--scrim);
+  overflow: auto;
+  animation: reveal 160ms ease-out;
+}
+.panel {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--outline);
+  background: var(--surface-overlay);
+  box-shadow: var(--shadow-4);
+  animation: zoom-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.panelHead > span:nth-child(2) {
+  flex: 1 1 auto;
+}
+.safety {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: center;
+  gap: 6px 14px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.qr {
+  align-self: center;
+  width: 168px;
+  height: 168px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 500;
+}
+.verified :global(.material-symbols-rounded) {
+  font-size: 18px;
+}
+.memberList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.memberBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.memberBtn:hover {
+  background: var(--surface-hover);
+}
+.memberBtn > span:nth-child(2) {
+  flex: 1 1 auto;
+}
+.lockBtn[data-state="verified"] {
+  color: var(--success);
+}
+.lockBtn[data-state="changed"] {
+  color: var(--warning);
+}
+
+/* a message its sender deleted: just a quiet marker where it was */
+.deleted {
+  color: var(--ink-faint);
+}

@@ -1,0 +1,275 @@
+.screen {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-4);
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--primary-container) 55%, transparent), transparent 60%),
+    radial-gradient(ellipse at 85% 90%, color-mix(in srgb, var(--tertiary-container) 45%, transparent), transparent 55%),
+    var(--surface);
+  animation: screen-in 420ms ease-out both;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.unlocking {
+  animation: unlock 320ms cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+}
+@keyframes unlock {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.clock {
+  text-align: center;
+  color: var(--ink);
+  text-shadow: 0 2px 12px var(--scrim);
+}
+.clock :global(.title-md) {
+  color: var(--ink-muted);
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--outline-variant);
+  background: color-mix(in srgb, var(--surface-raised) calc(var(--panel-opacity) * 100%), transparent);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  box-shadow: var(--shadow-4);
+  animation: rise 240ms ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--primary);
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+}
+/* the highlight slides between the two tabs */
+.pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: var(--radius-full);
+  background: var(--secondary-container);
+  transition: transform 280ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.tabs[data-mode="register"] .pill {
+  transform: translateX(100%);
+}
+
+.tab,
+.tabActive {
+  position: relative; /* above the pill */
+  height: 32px;
+  transition: color 200ms ease;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tabActive {
+  color: var(--on-secondary-container);
+}
+
+/* Register-only fields. The grid row animates between 0 and the content height;
+   the negative margin cancels the card's gap so a shut panel takes no space. */
+.extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: calc(var(--space-4) * -1);
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 180ms ease;
+}
+.extraOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 240ms ease 80ms;
+}
+.extraClip {
+  min-height: 0;
+  overflow: hidden;
+  /* room for the inputs' focus ring */
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.extraBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  transform: translateY(-6px);
+  transition: transform 300ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.extraOpen .extraBody {
+  transform: none;
+}
+
+.hint {
+  margin: calc(var(--space-2) * -1) 0 0;
+}
+
+.submit {
+  height: 42px;
+  margin-top: var(--space-1);
+}
+/* re-keyed on every change, so the new label fades in */
+.submitLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  animation: label-in 220ms ease-out;
+}
+@keyframes label-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.shake {
+  animation: shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: 13px;
+}
+.notice :global(.material-symbols-rounded) {
+  font-size: 18px;
+}
+
+.lockUser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.bigAvatar > span {
+  width: 72px;
+  height: 72px;
+  font-size: 28px;
+  margin-bottom: var(--space-2);
+  box-shadow: var(--shadow-3);
+}
+
+.unlockRow {
+  display: flex;
+  gap: var(--space-2);
+}
+.unlockBtn {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.unlockBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--ink));
+  color: var(--on-primary);
+}
+
+.switchUser {
+  align-self: center;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+}
+.switchUser:hover {
+  color: var(--ink);
+  background: var(--surface-hover);
+}
+
+/* the language switch under the form */
+.languages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.languages :global(.material-symbols-rounded) {
+  font-size: 16px;
+  margin-right: 4px;
+}
+.languages button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.languages button:hover {
+  color: var(--ink);
+}
+.languages button[aria-checked="true"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}

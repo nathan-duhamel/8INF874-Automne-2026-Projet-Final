@@ -1,0 +1,66 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-4);
+  background: var(--scrim);
+  animation: fade 160ms ease-out;
+}
+
+.sheet {
+  width: min(380px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--outline);
+  background: var(--surface-overlay);
+  box-shadow: var(--shadow-4);
+  animation: drop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+}
+
+.icon {
+  font-size: 36px !important;
+  color: var(--primary);
+}
+.dangerIcon {
+  color: var(--danger);
+}
+
+.body {
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.dangerBtn {
+  background: var(--danger-container);
+  border-color: var(--danger-container);
+  color: var(--on-danger-container);
+}
+.dangerBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger-container) 85%, var(--ink));
+}

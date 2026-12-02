@@ -1,0 +1,105 @@
+.teamBadge {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  font-weight: 600;
+}
+
+.roster {
+  display: flex;
+  padding-right: var(--space-2);
+}
+.roster > span + span {
+  margin-left: -6px;
+}
+.roster > span > span {
+  box-shadow: 0 0 0 2px var(--surface-raised);
+}
+
+/* automatic lines: solves, unlocks, joins... */
+.system {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 90%;
+  margin: var(--space-2) 0;
+  padding: 4px 12px 4px 8px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--secondary-container) 60%, transparent);
+  color: var(--on-secondary-container);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  animation: system-in 260ms ease-out;
+}
+.system :global(.material-symbols-rounded) {
+  font-size: 16px;
+  color: var(--primary);
+}
+@keyframes system-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+.systemTime {
+  color: var(--ink-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-top: 2px;
+}
+.row.groupStart {
+  margin-top: var(--space-3);
+}
+.mineRow {
+  justify-content: flex-end;
+}
+
+.avatarSlot {
+  width: 28px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 18px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: min(78%, 520px);
+}
+.mineRow .stack {
+  align-items: flex-end;
+}
+
+.sender {
+  margin: 0 4px 3px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.bubble {
+  max-width: 100%;
+  background: var(--surface-hover);
+  color: var(--ink);
+  border-bottom-left-radius: var(--radius-xs);
+}
+.mineBubble {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-xs);
+}

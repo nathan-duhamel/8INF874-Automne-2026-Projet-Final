@@ -1,0 +1,142 @@
+.app {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.introIcon {
+  font-size: 40px;
+  color: var(--primary);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.choice p {
+  margin: calc(var(--space-2) * -1) 0 0;
+}
+
+.teamHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.teamBadge {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 600;
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.teamTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+}
+
+.code {
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: var(--primary);
+}
+
+.inviteActions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.member:hover {
+  background: var(--surface-hover);
+}
+
+.memberText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.chatBtn {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.chatBadge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--tertiary);
+  color: var(--tertiary-container);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status :global(.material-symbols-rounded) {
+  font-size: 14px;
+}
+.statusOnline {
+  color: var(--ink-muted);
+}
